@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Petal Patch • Home Nursery</title>
+  <meta name="description" content="Petal Patch — home nursery selling lovely hibiscus and herbs. Contact to order via email or WhatsApp." />
+
+  <!-- Simple Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --green-1: #0f7a4a;
+      --green-2: #2fa36f;
+      --mint: #e7fbf0;
+      --cream: #fffaf6;
+      --accent1: #ff7fb5; /* flowery pink */
+      --accent2: #ffd480; /* flowery yellow */
+      --card-shadow: 0 6px 18px rgba(15,122,74,0.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0;
+      color:#133328;
+      background: linear-gradient(180deg, var(--mint) 0%, #f7fff9 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    header{
+      background: linear-gradient(90deg,var(--green-1),var(--green-2));
+      color:white;
+      padding:32px 20px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 6px 30px rgba(15,122,74,0.12);
+    }
+    .wrap{ max-width:1100px; margin:0 auto; }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      width:64px;height:64px;border-radius:16px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect rx="14" ry="14" width="64" height="64" fill="%23ffffff"/><path d="M40 22c-2 0-4 2-6 4s-3 5-3 7 1 5 3 7 4 4 6 4 5-2 7-4c2-2 3-4 3-7s-1-5-3-7c-2-2-5-4-7-4z" fill="%23ff7fb5"/></svg>') center/cover no-repeat;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border:2px solid rgba(255,255,255,0.14);
+    }
+    h1{ margin:0; font-size:24px; font-weight:700; letter-spacing:0.2px; }
+    p.lead{ margin:6px 0 0; opacity:0.95; font-weight:500 }
+
+    nav{ display:flex; gap:12px; margin-top:16px; align-items:center; flex-wrap:wrap; }
+    .btn{
+      background:rgba(255,255,255,0.14);
+      color:white;
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    main{ padding:28px 20px; max-width:1100px; margin: -22px auto 80px; }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:22px;
+      margin-bottom:26px;
+    }
+    .card{
+      background:linear-gradient(180deg, white, var(--cream));
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(15,122,74,0.04);
+    }
+
+    .hero-left h2{ margin:0 0 8px 0; font-size:22px; color:var(--green-1) }
+    .hero-left p{ margin:0 0 12px 0; color:#2b4f3a; opacity:0.95 }
+
+    .shop-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:16px;
+      margin-top:14px;
+    }
+    .product{
+      border-radius:12px;
+      overflow:hidden;
+      background:white;
+      display:flex;
+      flex-direction:column;
+      min-height:240px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .product:hover{ transform:translateY(-6px); box-shadow: 0 14px 30px rgba(10,80,40,0.06); }
+    .prod-img{
+      height:140px;
+      background-size:cover;
+      background-position:center;
+    }
+    .prod-body{ padding:12px; display:flex; gap:8px; flex-direction:column; flex:1; }
+    .prod-body h3{ margin:0; font-size:16px; color:#1a3b2e; }
+    .price{ font-weight:700; color:var(--green-1) }
+    .muted{ color:#5d7a6a; font-size:14px; }
+    .prod-actions{ margin-top:auto; display:flex; gap:8px; align-items:center; }
+
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(15,122,74,0.12);
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      color:var(--green-1);
+      cursor:pointer;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#2a2a2a;
+      padding:8px 12px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(255,127,181,0.12);
+    }
+
+    /* Contact panel */
+    .contact-strip{
+      margin-top:18px;
+      display:flex;
+      gap:12px; align-items:center; flex-wrap:wrap;
+    }
+    .chip{
+      background:rgba(255,255,255,0.9);
+      padding:10px 12px;
+      border-radius:12px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      box-shadow: 0 6px 14px rgba(10,80,40,0.04);
+    }
+
+    footer{
+      max-width:1100px;margin:20px auto; padding:22px; color:#2b513f;
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    footer small{ color:#4b6b58; }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background:rgba(0,0,0,0.36); z-index:60; padding:20px;
+    }
+    .modal{
+      width:100%; max-width:620px;
+      background:white; border-radius:14px; padding:18px; box-shadow:0 20px 40px rgba(10,80,40,0.12);
+    }
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero{ grid-template-columns: 1fr; }
+      .shop-grid{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:600px){
+      .shop-grid{ grid-template-columns: 1fr; }
+      .brand h1{ font-size:18px }
+    }
+
+    /* small utilities */
+    .row{ display:flex; gap:12px; align-items:center; }
+    .pill{ padding:6px 10px; border-radius:999px; background:linear-gradient(90deg,var(--green-2),#46c57f); color:white; font-weight:700; font-size:13px }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Petal Patch</h1>
+          <p class="lead">Home nursery • lovingly grown hibiscus & herbs</p>
+        </div>
+      </div>
+
+      <nav style="margin-top:14px;">
+        <a class="btn" href="#shop">Shop</a>
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn" id="whatsappBtn" href="#" style="margin-left:auto">Chat on WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="card hero-left">
+        <h2>Bright blooms & kitchen herbs — contact to order</h2>
+        <p>Hand-grown from my home nursery. Fresh hibiscus in lovely colors and caring herbs — perfect for pots, gifts, or your garden.</p>
+
+        <div style="margin-top:12px;">
+          <div class="pill">Free local pickup</div>
+        </div>
+
+        <div id="shop" style="margin-top:18px;">
+          <h3 style="margin:10px 0 6px 0;color:var(--green-1)">Available plants & pots</h3>
+
+          <div class="shop-grid" id="productGrid">
+            <!-- Products rendered by JS -->
+          </div>
+        </div>
+
+        <div style="margin-top:18px;" class="card">
+          <h4 style="margin:0 0 8px 0;color:var(--green-1)">How to order</h4>
+          <ol style="margin:0 0 6px 18px;color:#355b48">
+            <li>Click an item’s “Contact to Order” button.</li>
+            <li>Choose Email or WhatsApp — your message is prefilled for convenience.</li>
+            <li>We’ll reply with availability and pickup/delivery details.</li>
+          </ol>
+
+          <div class="contact-strip">
+            <div class="chip">
+              <strong>Email</strong>
+              <span style="opacity:0.86">ankukumari02@gmail.com</span>
+              <a id="emailBtn" class="btn-ghost" href="#" style="margin-left:8px">Email</a>
+            </div>
+
+            <div class="chip">
+              <strong>WhatsApp</strong>
+              <span style="opacity:0.86">+1 352-222-7645</span>
+              <a id="waBtn" class="btn-primary" href="#">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" style="display:flex;flex-direction:column;gap:12px; align-items:stretch;">
+        <div style="text-align:center;">
+          <h3 style="margin:6px 0 0 0;color:var(--green-1)">Featured</h3>
+          <p class="muted" style="margin-top:6px;">Bring home a splash of color 🌸</p>
+        </div>
+
+        <div style="background:linear-gradient(180deg,#fff7fb,#fff);padding:12px;border-radius:12px; display:flex;flex-direction:column; gap:10px;">
+          <div style="border-radius:10px;padding:12px;background:linear-gradient(90deg,var(--accent1), #ffd2a8);">
+            <strong>Petal Patch Gift Wrap</strong>
+            <div class="muted" style="font-size:13px">Add a simple floral wrap to your order (local only)</div>
+          </div>
+
+          <div style="display:flex;gap:8px; align-items:center;">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=520&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="flowers" style="width:100%; border-radius:10px; object-fit:cover; height:120px;">
+          </div>
+        </div>
+
+        <div style="margin-top:auto;">
+          <h4 style="margin:6px 0 4px 0;color:var(--green-1)">Stay in touch</h4>
+          <p class="muted" style="margin:0 0 8px 0">Follow us on Instagram to see nursery updates (handle: @petalpatch)</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="card" style="margin-top:6px;">
+      <h3 style="color:var(--green-1); margin:0 0 6px 0">About Petal Patch</h3>
+      <p class="muted" style="margin:0 0 10px 0">
+        Petal Patch is a small home nursery run with love. I grow colorful hibiscus and kitchen herbs like Tulsi and Ajwain. Everything is nurtured by hand — I’m happy to answer care questions and help you pick the right plant for your space.
+      </p>
+      <p style="margin:0"><strong>Owner:</strong> Anku Kumari</p>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:16px;">
+      <h3 style="color:var(--green-1); margin:0 0 6px 0">Contact</h3>
+      <p class="muted" style="margin:0 0 12px 0">Email or WhatsApp with item name and quantity. I’ll reply with availability and pickup/delivery options.</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a id="emailBtn2" class="btn-ghost" href="#">Send Email</a>
+        <a id="waBtn2" class="btn-primary" href="#">Message on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Petal Patch</strong> — home nursery • handcrafted care
+      <div style="font-size:13px;color:#486a57;margin-top:6px">Email: ankukumari02@gmail.com • WhatsApp: +1 352-222-7645</div>
+    </div>
+    <small>© Petal Patch • Made with ♥</small>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+    <div class="modal" role="document" aria-modal="true">
+      <div id="modalContent">
+        <!-- populated by JS -->
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="closeModal" class="btn-ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ====== Data: Edit this array to change items ====== */
+    const products = [
+      {
+        id: 'red-hib',
+        name: 'Red Hibiscus',
+        price: 10,
+        desc: 'Bright red hibiscus — cheerful outdoor/part-shade plant.',
+        img: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'
+      },
+      {
+        id: 'pink-hib',
+        name: 'Pink Hibiscus',
+        price: 10,
+        desc: 'Delicate pink blooms, lovely for patios and balconies.',
+        img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'
+      },
+      {
+        id: 'yellow-hib',
+        name: 'Yellow Hibiscus',
+        price: 10,
+        desc: 'Sunny yellow hibiscus — perfect pop of color.',
+        img: 'https://images.unsplash.com/photo-1524594154902-2a867f6a3b6d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'
+      },
+      {
+        id: 'basil-tulsi',
+        name: 'Basil (Indian Tulsi)',
+        price: 10,
+        desc: 'Tulsi — sacred basil, great for tea and home remedies.',
+        img: 'https://images.unsplash.com/photo-1518976024611-4899f1d5a4f6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'
+      },
+      {
+        id: 'ajwain',
+        name: 'Carom Seeds (Ajwain)',
+        price: 10,
+        desc: 'Ajwain plant (carom) — aromatic and useful in cooking.',
+        img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'
+      }
+    ];
+
+    /* ====== Contact targets ====== */
+    const CONTACT_EMAIL = 'ankukumari02@gmail.com';
+    const WHATSAPP_NUMBER = '13522227645'; // international format for wa.me (assumed +1)
+    const WA_DISPLAY = '+1 352-222-7645';
+
+    /* ====== Render products into the grid ====== */
+    const grid = document.getElementById('productGrid');
+
+    function createProductCard(p){
+      const el = document.createElement('div');
+      el.className = 'product card';
+      el.innerHTML = `
+        <div class="prod-img" style="background-image:url('${p.img}');"></div>
+        <div class="prod-body">
+          <h3>${p.name}</h3>
+          <div class="muted">${p.desc}</div>
+          <div class="row" style="margin-top:6px;">
+            <div class="price">$${p.price.toFixed(2)}</div>
+            <div style="flex:1"></div>
+          </div>
+          <div class="prod-actions">
+            <button class="btn-ghost" data-id="${p.id}">View</button>
+            <button class="btn-primary" data-contact="${p.id}">Contact to Order</button>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    products.forEach(p => grid.appendChild(createProductCard(p)));
+
+    /* ====== Modal logic for viewing a product ====== */
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    const closeModal = document.getElementById('closeModal');
+
+    grid.addEventListener('click', (ev) => {
+      const viewBtn = ev.target.closest('.btn-ghost');
+      const contactBtn = ev.target.closest('.btn-primary');
+
+      if(viewBtn && viewBtn.dataset.id){
+        const pid = viewBtn.dataset.id;
+        openProductModal(pid);
+      } else if(contactBtn && contactBtn.dataset.contact){
+        const pid = contactBtn.dataset.contact;
+        openContactOptions(pid);
+      }
+    });
+
+    function openProductModal(id){
+      const p = products.find(x => x.id === id);
+      if(!p) return;
+      modalContent.innerHTML = `
+        <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:180px">
+            <img src="${p.img}" alt="${p.name}" style="width:100%;border-radius:10px;object-fit:cover">
+          </div>
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin:0 0 6px 0;color:var(--green-1)">${p.name}</h2>
+            <div style="font-weight:700;color:var(--green-1);margin-bottom:8px;">$${p.price.toFixed(2)}</div>
+            <p class="muted">${p.desc}</p>
+
+            <div style="margin-top:12px;display:flex;gap:8px;">
+              <a class="btn-ghost" id="modalEmail">Email to Order</a>
+              <a class="btn-primary" id="modalWA">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      `;
+      // attach listeners
+      document.getElementById('modalEmail').addEventListener('click', () => {
+        const subject = encodeURIComponent(`Order: ${p.name} from Petal Patch`);
+        const body = encodeURIComponent(`Hello,\n\nI would like to order: ${p.name}\nQuantity: \nPickup/Delivery preference: \n\nThanks,\n`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      });
+      document.getElementById('modalWA').addEventListener('click', () => {
+        const text = encodeURIComponent(`Hi Petal Patch! I want to order: ${p.name} (Qty: ). My name: `);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+      });
+
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+    }
+
+    closeModal.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden','true');
+    });
+    modalBackdrop.addEventListener('click', (e) => {
+      if(e.target === modalBackdrop){
+        modalBackdrop.style.display = 'none';
+        modalBackdrop.setAttribute('aria-hidden','true');
+      }
+    });
+
+    /* ====== Fast-contact buttons ====== */
+    document.getElementById('whatsappBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const text = encodeURIComponent(`Hi Petal Patch! I saw your shop and would like more info.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    });
+    document.getElementById('waBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const text = encodeURIComponent(`Hi Petal Patch! I want to order some plants.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    });
+    document.getElementById('waBtn2').addEventListener('click', (e) => {
+      e.preventDefault();
+      const text = encodeURIComponent(`Hi Anku! I want to order plants from Petal Patch.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    });
+
+    document.getElementById('emailBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent(`Order from Petal Patch`);
+      const body = encodeURIComponent(`Hello Anku,\n\nI would like to place an order. Please confirm availability.\n\nItems:\n- \n\nPickup/Delivery:\n\nThanks,\n`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+    document.getElementById('emailBtn2').addEventListener('click', (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent(`Order enquiry — Petal Patch`);
+      const body = encodeURIComponent(`Hello Anku,\n\nI would like to enquire about ordering from Petal Patch.\n\nItems:\n- \n\nThanks,\n`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    /* Accessibility: close modal on Esc */
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') {
+        modalBackdrop.style.display = 'none';
+        modalBackdrop.setAttribute('aria-hidden','true');
+      }
+    });
+
+    /* Helper: open contact modal directly with prefilled product */
+    function openContactOptions(pid){
+      const p = products.find(x => x.id === pid);
+      if(!p) return;
+      // Open modal with contact buttons (reuse openProductModal)
+      openProductModal(pid);
+    }
+  </script>
+</body>
+</html>
